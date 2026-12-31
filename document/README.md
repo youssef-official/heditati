@@ -199,10 +199,23 @@ npm run dev
 
 ---
 
-## 10. الخطوات القادمة (مقترحة)
+## 10. النشر على Hostinger
+
+- **الرابط الحالي:** <https://skillful-salmon-snail-93.hostingersite.com> (سبدومين مجاني من Hostinger، خطة Unlimited).
+- **الشكل:** تطبيق واحد — Fastify يقدّم `/api/*` وملفات الواجهة المبنية من `public/` (مع SPA fallback).
+- **إعداد Hostinger:** Node.js 24، Package manager: npm، Runtime: node، App type: Fastify، Entry file: `dist/server.js`، Build command: none (الـ `dist` جاهز داخل الأرشيف).
+- **متغيرات البيئة على Hostinger:** `NODE_ENV=production`، `HOST=0.0.0.0`، `DB_HOST=localhost`، `DB_PORT=3306`، `DB_USER`، `DB_PASSWORD`، `DB_NAME`، `DB_CONNECTION_LIMIT=10`، `DB_SSL=false`، `CORS_ORIGIN=https://skillful-salmon-snail-93.hostingersite.com`.
+- **بناء أرشيف النشر:** من جذر المشروع `npm run package:deploy` → ينتج `release/hediyati-deploy.zip` (باكتج + `dist` + `public` + `src` + `package-lock.json`).
+- **طريقة الرفع:** رفع الأرشيف إلى `public_html` عبر Hostinger Files API (TUS) ثم `Start Node.js build` مع `source_options.archive_path = "hediyati-deploy.zip"`.
+- **ملاحظة تقنية:** لا تستخدم top-level await في `backend/src/server.ts` — الـ Node loader على Hostinger يحمّل الـ entry بـ `require()` ويفشل مع ESM فيه top-level await.
+- **ربط دومين مخصص لاحقًا:** من hPanel → Websites → الموقع → Domain، أو عبر API الـ subdomains.
+
+---
+
+## 11. الخطوات القادمة (مقترحة)
 
 1. تصميم نظام التصميم في `Design.md` وتوسيع صفحات الواجهة (المنتجات، تفاصيل المنتج، السلة).
 2. تصميم جداول المتجر (المنتجات، التصنيفات، الطلبات، العملاء) وإضافتها في migrations جديدة.
 3. بناء CRUD للمنتجات في الـ API وربطه بالواجهة.
 4. المصادقة (تسجيل الدخول / لوحة تحكم) ثم الدفع والشحن.
-5. النشر على Hostinger وربط دومين مناسب.
+5. ربط دومين مخصص (مثل `hediyati.amanbaytak.site`) بالموقع المنشور.

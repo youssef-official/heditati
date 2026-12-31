@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-31 — النشر الأول على Hostinger
+
+- إنشاء سبدومين مجاني من Hostinger: `skillful-salmon-snail-93.hostingersite.com` وربطه بخطة Unlimited (من غير أي تأثير على المواقع الحالية).
+- تحويل الخادم (Fastify) ليقدّم ملفات الواجهة المبنية من `public/` مع SPA fallback، وإضافة `@fastify/static`.
+- إضافة سكربت `npm run package:deploy` (في جذر المشروع) يبني الواجهة والخادم ويجهّز أرشيف `release/hediyati-deploy.zip`.
+- رفع الأرشيف عبر Hostinger Files API (TUS) وتشغيل Node.js Build (Node 24، npm، entry: `dist/server.js`) مع ضبط متغيرات البيئة (`DB_*`، `CORS_ORIGIN`، `NODE_ENV=production`).
+- إصلاح أول Build فشل بسبب top-level await في `server.ts` (الـ loader على Hostinger يستخدم `require()`): تغليف التشغيل في `main()`.
+- التحقق بعد النشر: الصفحة الرئيسية `200`، `/api/health` → `ok`، `/api/health/db` → `connected`، ومسار SPA غير موجود يرجع الصفحة الرئيسية، و`/api/*` غير الموجود يرجع `404` JSON.
+
+### الرابط المباشر
+- <https://skillful-salmon-snail-93.hostingersite.com>
+
+### ملاحظات
+- كلمة مرور قاعدة البيانات موجودة فقط في `backend/.env` وعلى Hostinger Environment Variables.
+- خطوة لاحقة: ربط دومين مخصص (مثل `hediyati.amanbaytak.site`) بنفس الموقع من hPanel.
+
+---
+
 ## 2026-12-31 — إنشاء الهيكل الأساسي (الإصدار 0.1.0)
 
 ### المستودع والهيكل
@@ -39,4 +57,4 @@
 
 ### ملاحظات / قيود حالية
 - النسخة الحالية هيكل فقط: لا توجد بعد جداول أو منطق للمنتجات والطلبات.
-- نشر المشروع على استضافة Hostinger (دومين عام) لم يتم بعد — محتاج تحديد الدومين/السبدومين وربط GitHub بالاستضافة.
+- النشر تم على سبدومين مجاني من Hostinger (التفاصيل في إدخال «النشر الأول» أعلى الصفحة)؛ ربط دومين مخصص ما زال خطوة لاحقة.

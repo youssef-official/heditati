@@ -1,0 +1,9 @@
+{
+  "name": "hediyati",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hediyati gift store — monorepo (frontend, backend, database, document)",
+  "scripts": {
+    "package:deploy": "node scripts/package-deploy.mjs"
+  }
+}

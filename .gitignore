@@ -4,6 +4,7 @@ node_modules/
 # Builds
 dist/
 build/
+release/
 
 # Environment files (never commit secrets)
 .env
