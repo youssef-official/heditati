@@ -189,6 +189,7 @@ npm run dev
 
 ## 9. سير العمل (Git)
 
+- المستودع: <https://github.com/youssef-official/heditati>
 - الفرع الرئيسي: `main`.
 - أي تعديل جديد يكون في فرع منفصل ثم Pull Request.
 - قبل أي Commit شغّل:
